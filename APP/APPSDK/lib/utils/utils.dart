@@ -116,12 +116,11 @@ class Utils {
         // Base64 Decode
         String decoded = utf8.decode(base64.decode(base64Url));
 
-        // 僅保留包含指定欄位的部分
-        for (var field in fields) {
-          if (decoded.contains(field)) {
-            result += part + '~';
-            continue;
-          }
+        List<dynamic> decodedList = json.decode(decoded);
+
+        // 格式：[hash, 欄位名稱, 欄位值]，僅保留欄位名稱相符的部分
+        if (decodedList.length == 3 && fields.contains(decodedList[1])) {
+          result += part + '~';
         }
       }
       return {'code': 0, 'message': 'SUCCESS', 'data': result};
